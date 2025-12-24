@@ -1,0 +1,861 @@
+LAB 1: HTTP Introduction & Request–Response
+ Objective
+
+Understand how HTTP works between browser and server.
+
+ Steps
+
+Open Chrome
+
+Press F12 → Network tab
+
+Open any website (example: google.com)
+
+ Task
+
+Observe:
+
+Request URL
+
+Method (GET)
+
+Status Code
+
+Headers
+
+ Learning
+
+✔ HTTP is stateless
+✔ Browser sends request → server responds
+
+ LAB 2: HTTP Methods (GET vs POST)
+ Objective
+
+Understand GET and POST behavior.
+
+ Create file: get-post.html
+<form method="get" action="result.html">
+  <input name="username">
+  <button>GET Submit</button>
+</form>
+
+<form method="post" action="result.html">
+  <input name="password">
+  <button>POST Submit</button>
+</form>
+
+ Steps
+
+Submit both forms
+
+Observe URL
+
+ Learning
+
+✔ GET sends data in URL
+✔ POST sends data in request body
+
+ LAB 3: HTTP Status Codes Practice
+ Objective
+
+Identify common status codes.
+
+ Steps
+
+Open any wrong URL:
+
+http://example.com/abcxyz
+
+ Task
+
+Check Network tab → Status
+
+ Learning
+Code	Meaning
+200	Success
+404	Not Found
+500	Server Error
+ LAB 4: HTTP Headers
+ Objective
+
+Understand request & response headers.
+
+ Steps
+
+Open Network tab
+
+Click any request
+
+Open Headers
+
+ Task
+
+Find:
+
+Content-Type
+
+User-Agent
+
+Set-Cookie
+
+ Learning
+
+✔ Headers carry metadata
+
+ LAB 5: Cookies Hands-on
+ Objective
+
+Create and view cookies.
+
+ HTML + JS
+<script>
+document.cookie = "user=Manisha";
+</script>
+
+ Steps
+
+Reload page
+
+Open Application → Cookies
+
+ Learning
+
+✔ Cookies store small browser data
+
+ HTML FOUNDATION LABS
+ LAB 6: Basic HTML Page
+ Objective
+
+Create HTML structure.
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Hello HTML</h1>
+<p>My first page</p>
+</body>
+</html>
+
+ Learning
+
+✔ HTML structure
+✔ Tags & elements
+
+ LAB 7: Inline vs Block Elements
+ Objective
+
+Understand layout behavior.
+
+<div>Block</div>
+<span>Inline</span>
+<span>Inline</span>
+
+ Observe
+
+Div → new line
+
+Span → same line
+
+ LAB 8: DOM Manipulation
+ Objective
+
+Change HTML using JavaScript.
+
+<h1 id="title">Hello</h1>
+<button onclick="change()">Click</button>
+
+<script>
+function change() {
+  document.getElementById("title").innerText = "Changed!";
+}
+</script>
+
+ Learning
+
+✔ DOM manipulation
+
+ HTML FORMS LABS
+ LAB 9: Form with Action & Method
+<form action="#" method="post">
+  <input name="email">
+  <button>Submit</button>
+</form>
+
+ Learning
+
+✔ Form submission
+
+ LAB 10: Input Types Practice
+<input type="text">
+<input type="email">
+<input type="password">
+<input type="number">
+<input type="date">
+
+ Try invalid values
+ Learning
+
+✔ Browser validation
+
+ LAB 11: Label, Textarea
+<label>Name</label>
+<input>
+
+<textarea rows="4"></textarea>
+
+ LAB 12: Select, Option, Multi-Select
+<select multiple>
+  <option>Java</option>
+  <option>Python</option>
+</select>
+
+ LAB 13: Fieldset & Legend
+<fieldset>
+  <legend>Login</legend>
+  <input placeholder="User">
+</fieldset>
+
+ LAB 14: HTML5 Form Validation
+<input type="email" required>
+<input type="password" minlength="6">
+
+ Try submitting empty form
+ Learning
+
+✔ Built-in validation
+
+ HTML5 ADVANCED LABS
+ LAB 15: localStorage
+<script>
+localStorage.setItem("name", "Manis");
+alert(localStorage.getItem("name"));
+</script>
+
+ Learning
+
+✔ Persistent storage
+
+ LAB 16: sessionStorage
+<script>
+sessionStorage.setItem("token", "123");
+</script>
+
+ Close tab → data removed
+ LAB 17: WebSQL (Intro)
+<script>
+var db = openDatabase("test", "1.0", "Test DB", 2 * 1024 * 1024);
+db.transaction(tx => {
+  tx.executeSql("CREATE TABLE demo (id unique, text)");
+});
+</script>
+
+ Learning
+
+✔ Client-side DB concept
+
+ LAB 18: Geolocation
+<button onclick="getLoc()">Get Location</button>
+
+<script>
+function getLoc() {
+  navigator.geolocation.getCurrentPosition(
+    pos => alert(pos.coords.latitude)
+  );
+}
+</script>
+
+ Learning
+
+✔ Permission-based API
+
+ FINAL PRACTICE MINI PROJECT
+ Build:
+
+User Registration Page
+
+Includes:
+
+Form validation
+
+GET vs POST
+
+localStorage
+
+DOM updates
+
+
+You can copy–paste and run locally (no backend required).
+
+MINI PROJECT
+User Registration & Login Web App
+ Tech Used
+
+HTML5
+
+JavaScript
+
+Browser Storage (localStorage, sessionStorage)
+
+HTTP concepts (GET vs POST – simulated)
+
+DOM Manipulation
+
+HTML5 Validation
+
+Cookies
+
+Geolocation
+
+ Project Structure
+mini-project/
+│
+├── index.html        (Registration Page)
+├── login.html        (Login Page)
+├── dashboard.html    (User Dashboard)
+├── style.css         (Optional styling)
+└── script.js         (JavaScript logic)
+
+index.html (Registration Page)
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>User Registration</h2>
+
+<form id="registerForm">
+  <fieldset>
+    <legend>Register</legend>
+
+    <label>Name:</label>
+    <input type="text" id="name" required><br><br>
+
+    <label>Email:</label>
+    <input type="email" id="email" required><br><br>
+
+    <label>Password:</label>
+    <input type="password" id="password" minlength="6" required><br><br>
+
+    <label>Gender:</label>
+    <select id="gender">
+      <option>Male</option>
+      <option>Female</option>
+    </select><br><br>
+
+    <button type="submit">Register</button>
+  </fieldset>
+</form>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+login.html (Login Page)
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<form id="loginForm">
+  <label>Email:</label>
+  <input type="email" id="loginEmail" required><br><br>
+
+  <label>Password:</label>
+  <input type="password" id="loginPassword" required><br><br>
+
+  <button type="submit">Login</button>
+</form>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+ dashboard.html (Dashboard)
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+
+<h2 id="welcome"></h2>
+
+<button onclick="logout()">Logout</button>
+<button onclick="getLocation()">Get Location</button>
+
+<p id="location"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+script.js (Core Logic)
+// Registration
+document.getElementById("registerForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const user = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value,
+    gender: document.getElementById("gender").value
+  };
+
+  // localStorage (HTML5 Storage)
+  localStorage.setItem("user", JSON.stringify(user));
+
+  // Cookie
+  document.cookie = "registered=true";
+
+  alert("Registration Successful!");
+  window.location.href = "login.html";
+});
+
+
+// Login
+document.getElementById("loginForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  if (storedUser && email === storedUser.email && password === storedUser.password) {
+    // sessionStorage
+    sessionStorage.setItem("loggedIn", "true");
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Invalid credentials");
+  }
+});
+
+
+// Dashboard
+if (window.location.pathname.includes("dashboard")) {
+  const user = JSON.parse(localStorage.getItem("user"));
+  document.getElementById("welcome").innerText =
+    "Welcome, " + user.name;
+}
+
+
+// Logout
+function logout() {
+  sessionStorage.clear();
+  window.location.href = "login.html";
+}
+
+
+// Geolocation
+function getLocation() {
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      document.getElementById("location").innerText =
+        "Latitude: " + pos.coords.latitude +
+        ", Longitude: " + pos.coords.longitude;
+    },
+    err => alert("Permission denied")
+  );
+}
+
+ style.css (Optional)
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+
+input, select, button {
+  padding: 6px;
+}
+
+============================================================
+Semantic HTML5 Tags (Very Important )
+<header>
+<header>
+  <h1>My Website</h1>
+</header>
+
+<nav>
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+</nav>
+
+<section>
+<section>
+  <h2>Services</h2>
+  <p>We provide web development.</p>
+</section>
+
+<article>
+<article>
+  <h2>Blog Post</h2>
+  <p>This is an article.</p>
+</article>
+
+<aside>
+<aside>
+  <p>Related Links</p>
+</aside>
+
+<footer>
+<footer>
+  <p>© 2025 My Website</p>
+</footer>
+
+3. Text Content Tags
+Headings
+<h1>Main Heading</h1>
+<h2>Sub Heading</h2>
+
+<p>
+<p>This is a paragraph.</p>
+
+<span>
+<p>This is <span style="color:red">red</span> text</p>
+
+<strong> and <em>
+<strong>Bold Text</strong>
+<em>Italic Text</em>
+
+4. Media Tags (HTML5 Features )
+<audio>
+<audio controls>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<video>
+<video controls width="300">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<figure> and <figcaption>
+<figure>
+  <img src="image.jpg" alt="Nature">
+  <figcaption>Beautiful Nature</figcaption>
+</figure>
+
+5. Form Tags (HTML5 Enhanced Forms )
+<form>
+<form action="/submit" method="post">
+</form>
+
+HTML5 Input Types
+<input type="email" placeholder="Enter email">
+<input type="date">
+<input type="number">
+<input type="range">
+<input type="color">
+
+<textarea>
+<textarea rows="4" cols="30"></textarea>
+
+<select>
+<select>
+  <option>India</option>
+  <option>USA</option>
+</select>
+
+6. List Tags
+Ordered List
+<ol>
+  <li>HTML</li>
+  <li>CSS</li>
+</ol>
+
+Unordered List
+<ul>
+  <li>JavaScript</li>
+  <li>Angular</li>
+</ul>
+
+7. Table Tags
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>Manis</td>
+    <td>25</td>
+  </tr>
+</table>
+
+8. Interactive HTML5 Tags 
+<details> and <summary>
+<details>
+  <summary>Click to view</summary>
+  <p>Hidden content</p>
+</details>
+
+<progress>
+<progress value="70" max="100"></progress>
+
+<meter>
+<meter value="0.6">60%</meter>
+
+9. Canvas & SVG
+<canvas>
+<canvas id="myCanvas" width="200" height="100"></canvas>
+
+<svg>
+10. Complete HTML5 Example (Mini Page)
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML5 Example</title>
+</head>
+<body>
+
+<header>
+  <h1>Welcome</h1>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">Contact</a>
+</nav>
+
+<section>
+  <article>
+    <h2>HTML5</h2>
+    <p>HTML5 is modern web standard.</p>
+  </article>
+</section>
+
+<footer>
+  <p>© 2025</p>
+</footer>
+
+</body>
+</html>
+===================================================
+Lab 1: Basic HTML5 Page Structure
+ Objective
+
+Create a basic HTML5 page using correct structure.
+
+ Task
+
+Use <!DOCTYPE html>
+
+Add <html>, <head>, <title>, <body>
+
+Display your name and course
+
+ Code
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 1</title>
+</head>
+<body>
+  <h1>My Name: Manis</h1>
+  <p>Course: HTML5</p>
+</body>
+</html>
+
+ Lab 2: Semantic Tags Practice
+ Objective
+
+Use semantic HTML5 tags.
+
+ Task
+
+Create a webpage using:
+
+header
+
+nav
+
+section
+
+article
+
+footer
+
+ Code
+<header>
+  <h1>My Blog</h1>
+</header>
+
+<nav>
+  <a href="#">Home</a> |
+  <a href="#">About</a>
+</nav>
+
+<section>
+  <article>
+    <h2>HTML5</h2>
+    <p>HTML5 introduces semantic tags.</p>
+  </article>
+</section>
+
+<footer>
+  <p>© 2025</p>
+</footer>
+
+ Lab 3: Forms with HTML5 Input Types
+ Objective
+
+Use modern HTML5 form controls.
+
+ Task
+
+Create a registration form with:
+
+Name
+
+Email
+
+Password
+
+Date of Birth
+
+Submit button
+
+ Code
+<form>
+  Name: <input type="text"><br><br>
+  Email: <input type="email"><br><br>
+  Password: <input type="password"><br><br>
+  DOB: <input type="date"><br><br>
+  <input type="submit">
+</form>
+
+ Lab 4: Audio and Video Elements
+ Objective
+
+Embed multimedia using HTML5.
+
+ Task
+
+Add one audio and one video element with controls.
+
+ Code
+<audio controls>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<video controls width="300">
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+ Lab 5: Lists and Tables
+ Objective
+
+Create lists and tables.
+
+ Task
+
+Create an ordered list of courses
+
+Create a table with Name and Marks
+
+ Code
+<ol>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ol>
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Marks</th>
+  </tr>
+  <tr>
+    <td>Manis</td>
+    <td>90</td>
+  </tr>
+</table>
+
+ Lab 6: Canvas Drawing
+ Objective
+
+Draw using <canvas>.
+
+ Task
+
+Draw a rectangle.
+
+ Code
+<canvas id="box" width="200" height="100"></canvas>
+
+<script>
+  var c = document.getElementById("box");
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "blue";
+  ctx.fillRect(20, 20, 150, 60);
+</script>
+
+ Lab 7: Details & Summary (Interactive Content)
+ Objective
+
+Use interactive HTML5 tags.
+
+ Task
+
+Create expandable content.
+
+ Code
+<details>
+  <summary>HTML5 Features</summary>
+  <p>Audio, Video, Semantic Tags</p>
+</details>
+
+ Lab 8: Progress and Meter
+ Objective
+
+Show progress indicators.
+
+ Code
+<p>Course Progress</p>
+<progress value="80" max="100"></progress>
+
+<p>Battery Level</p>
+<meter value="0.6"></meter>
+
+ Lab 9: Mini Assignment ⭐
+ Task
+
+Create a Student Profile Page with:
+
+Header (student name)
+
+Profile image
+
+Details using list
+
+Registration form
+
+Footer
+
+Lab 10: Mini Project (HTML5 Only)
+ Project
+
+Simple Portfolio Website
+
+ Pages
+
+Home
+
+About
+
+Contact
+
+Must Include
+
+✔ Semantic tags
+✔ HTML5 form
+✔ Audio or Video
+✔ Table

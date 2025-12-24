@@ -1,0 +1,629 @@
+Pipes and Filters
+ What are Pipes?
+A pipe (|) sends the output of one command as input to another.
+command1 | command2 | command3
+
+ What are Filters?
+Filters process text streams.
+Common filters:
+
+
+grep – search text
+
+
+sort – sort lines
+
+
+uniq – remove duplicates
+
+
+wc – word/line/count
+
+
+cut – extract columns
+common networking commands
+
+head / tail – first/last lines
+| Command           | Purpose            |
+| ----------------- | ------------------ |
+| `ping`            | Check connectivity |
+| `ifconfig` / `ip` | Network info       |
+| `netstat`         | Network status     |
+| `ss`              | Socket statistics  |
+| `curl`            | API/URL request    |
+| `wget`            | Download files     |
+| `scp`             | Secure copy        |
+| `ssh`             | Remote login       |
+
+
+
+
+| Number | Permission |
+| ------ | ---------- |
+| 7      | rwx        |
+| 6      | rw-        |
+| 5      | r-x        |
+| 4      | r--        |
+
+
+ Special Permissions
+
+
+
+| Permission | Symbol | Purpose           |
+| ---------- | ------ | ----------------- |
+| SUID       | `s`    | Run as owner      |
+| SGID       | `s`    | Group inheritance |
+| Sticky Bit | `t`    | Delete protection |
+
+
+ Examples
+Example 1: Search text
+ls | grep ".txt"
+
+Example 2: Sort file content
+cat names.txt | sort
+
+Example 3: Count lines
+cat file.txt | wc -l
+
+Example 4: Multiple pipes
+ps aux | grep root | wc -l
+
+
+Practice Exercises
+
+
+List only .log files from /var/log
+
+
+Count how many users exist in /etc/passwd
+
+
+Display top 5 largest files in a directory
+
+
+
+ Basic Linux Utilities
+ File & Directory Commands
+Command                   Purposels            List 
+files pwd                   Current directory  
+cdChange directorymkdirCreate 
+directoryrmDelete filecpCopymvMove/Rename
+
+ Examples
+mkdir test
+cd test
+touch file1.txt
+cp file1.txt file2.txt
+mv file2.txt newfile.txt
+rm file1.txt
+
+
+Practice Exercises
+
+
+Create a folder structure: /project/src/docs
+
+
+Copy all .txt files to backup
+
+
+Rename a file without deleting it
+
+
+
+Process Management
+ What is a Process?
+A running program in Linux.
+
+ Key Commands
+CommandDescriptionpsShow processestopLive process monitorhtopEnhanced process viewkillTerminate processjobsBackground jobsbg / fgResume jobs
+
+ Examples
+View running processes
+ps aux
+
+Start background process
+sleep 100 &
+
+Kill a process
+kill PID
+kill -9 PID
+
+
+ Practice Exercises
+
+
+Start a background job and bring it to foreground
+
+
+Identify top CPU-consuming process
+
+
+Kill a process using PID
+
+
+
+ Network Communication Utilities
+ Common Networking Commands
+CommandPurposepingCheck 
+connectivityifconfig / ipNetwork 
+infonetstatNetwork statusssSocket 
+statisticscurlAPI/
+URL requestwgetDownload 
+filesscpSecure copysshRemote 
+login
+
+ Examples
+ping google.com
+ip addr show
+curl https://example.com
+wget https://example.com/index.html
+
+SSH Example
+ssh user@192.168.1.10
+
+
+ Practice Exercises
+
+
+Check your system IP address
+
+
+Download a file using wget
+
+
+Ping a server and stop it manually
+
+
+
+File Permissions in Linux
+ Permission Structure
+-rwxr-xr--
+
+SymbolMeaningrReadwWritexExecute
+ScopeOwnerGroupOthers
+
+ Numeric (Octal) Permissions
+NumberPermission
+7rwx 
+6rw-
+5r-x
+4r--
+
+ Examples
+chmod 755 script.sh
+chmod 644 file.txt
+
+Change owner
+chown user:group file.txt
+
+
+Practice Exercises
+
+
+Set read-only permission for others
+
+
+Make a script executable
+
+
+Change ownership of a file
+
+
+
+ Access Modes in Linux
+ File Access Modes
+ModeDescriptionRead (r)View fileWrite (w)Modify fileExecute (x)Run file
+
+ Access Check Order
+
+
+Owner
+
+
+Group
+
+
+Others
+
+
+
+ Example
+ls -l file.txt
+
+If you are the owner → owner permissions apply.
+
+ Special Permissions
+PermissionSymbolPurposeSUIDsRun as ownerSGIDsGroup inheritanceSticky BittDelete protection
+chmod u+s file
+chmod g+s dir
+chmod +t dir
+
+
+Practice Exercises
+
+
+Enable sticky bit on a shared folder
+
+
+Identify SUID files on system
+
+
+Test permission behavior for group users
+
+
+
+Mini Practice Project
+Task
+Create a log analyzer script:
+
+
+Read a log file
+
+
+Filter ERROR
+
+
+Count occurrences
+
+
+Save output to a report file
+
+
+Set executable permissions
+
+
+grep ERROR app.log | wc -l > report.txt
+chmod 750 report.txt
+
+
+=========================================================
+
+
+
+
+ See where you are
+pwd
+
+
+ Shows your current directory (folder).
+
+List files and folders
+ls
+
+
+More details:
+
+ls -l
+
+
+Show hidden files:
+
+ls -a
+
+ Create a practice folder
+mkdir linux_practice
+
+
+Go into it:
+
+cd linux_practice
+
+
+Check:
+
+pwd
+
+ Create files
+
+Create an empty file:
+
+touch file1.txt
+
+
+Create multiple files:
+
+touch file2.txt file3.txt
+
+
+List them:
+
+ls
+
+ Write text into a file
+echo "Hello Linux" > file1.txt
+
+
+View file contents:
+
+cat file1.txt
+
+
+Add more text (without deleting existing text):
+
+echo "Learning file management" >> file1.txt
+
+ Copy files
+cp file1.txt file1_copy.txt
+
+
+Check:
+
+ls
+
+ Move and rename files
+
+Rename:
+
+mv file2.txt notes.txt
+
+
+Create a folder and move files:
+
+mkdir texts
+mv file1.txt notes.txt texts/
+
+ View files safely
+
+View large files page by page:
+
+less texts/file1.txt
+
+
+(Press q to quit)
+
+ Delete files and folders
+
+Be careful—deleted files usually can’t be recovered.
+
+Delete a file:
+
+rm file3.txt
+
+
+Delete an empty folder:
+
+rmdir texts
+
+
+Delete a folder with files:
+
+rm -r texts
+
+ Go back and clean up
+
+Go back one level:
+
+cd ..
+
+
+Remove everything you created:
+
+rm -r linux_practice
+
+
+
+
+
+
+
+====================================================
+
+
+
+
+
+
+
+
+
+
+
+ Practice Challenge
+
+Try this on your own:
+
+Create a folder called school
+
+Inside it, create files named math.txt and science.txt
+
+Write one line of text in each file
+
+Rename science.txt to physics.txt
+
+List everything with details
+
+If you want, I can also:
+
+Create daily Linux practice tasks
+
+Teach permissions (chmod)
+
+
+Real-World Use
+ Used daily by system admins to navigate servers.
+
+Day 2 – File & Folder Management
+
+Practice
+
+mkdir projects
+cd projects
+touch readme.txt
+mkdir docs
+mv readme.txt docs/
+cp docs/readme.txt readme_copy.txt
+
+
+Goal
+✔ Organize files efficiently
+
+Real-World Use
+ Organizing code, documents, logs.
+
+Day 3 – Viewing & Editing Files
+
+Practice
+
+echo "Linux is powerful" > notes.txt
+cat notes.txt
+less notes.txt
+
+
+Try editing:
+
+nano notes.txt
+
+
+Real-World Use
+ Editing config files, notes, scripts.
+
+Day 4 – Deleting & Cleaning
+
+Practice
+
+rm notes.txt
+rmdir docs
+rm -r projects
+
+
+⚠️ Be careful with rm -r
+
+Real-World Use
+ Cleaning temp files and unused data.
+
+🔐 Linux Permissions (chmod) – Simple Explanation
+1️⃣ Permission Types
+Symbol	Meaning
+r	read
+w	write
+x	execute
+ Who Gets Permissions?
+Level	Meaning
+u	user (owner)
+g	group
+o	others
+
+ Check Permissions
+ls -l
+
+
+Example:
+
+-rwxr-xr--
+
+Part	Meaning
+rwx	owner
+r-x	group
+r--	others
+
+ Change Permissions (Symbolic)
+chmod u+x script.sh
+chmod g-w file.txt
+chmod o+r file.txt
+
+Change Permissions (Numeric)
+Number	Permission
+7	rwx
+6	rw-
+5	r-x
+4	r--
+
+Example:
+
+chmod 755 script.sh
+
+
+ Used heavily in servers & security.
+
+Real-World Linux Usage
+System Administration
+
+Manage users
+
+Control permissions
+
+Monitor systems
+
+ Cloud & DevOps
+
+AWS / Azure / Google Cloud
+
+Docker & Kubernetes
+
+CI/CD pipelines
+
+ Programming
+
+Write & run scripts
+
+Compile software
+
+Manage code with Git
+
+ Cybersecurity
+
+Log analysis
+
+Permission control
+
+Server hardening
+
+ Challenge Task
+
+Create:
+
+mkdir secure
+touch secure/data.txt
+chmod 600 secure/data.txt
+ls -l secure
+
+Explain what 600 means.
+
+
+ Quiz-Style Exercises
+Quiz 1
+
+What does this command do?
+
+chmod 644 file.txt
+
+
+A) Makes file executable
+B) Read/write for owner, read-only for others
+C) Full access to everyone
+D) Deletes file
+
+✅ Answer: B
+
+Quiz 2
+
+Which command shows hidden files?
+
+ls -?
+
+
+A) -l
+B) -h
+C) -a
+D) -r
+
+✅ Answer: C
+
+Quiz 3
+
+What does rm -r folder do?
+
+✅ Deletes a folder and its contents
+
+Quiz 4
+
+Permissions rwxr----- mean:
+A) Everyone can read
+B) Only owner can read/write/execute
+C) Owner full access, group read only
+D) Nobody can access
+
+✅ Answer: B
